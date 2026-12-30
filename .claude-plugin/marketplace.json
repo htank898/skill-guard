@@ -1,0 +1,14 @@
+{
+  "name": "skill-guard",
+  "description": "Blocks an agent skill if its files changed since you approved it",
+  "owner": {
+    "name": "Harrison"
+  },
+  "plugins": [
+    {
+      "name": "skill-guard",
+      "source": "./",
+      "description": "Blocks an agent skill if its files changed since you approved it"
+    }
+  ]
+}
