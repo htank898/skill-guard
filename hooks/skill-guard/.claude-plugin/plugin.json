@@ -1,4 +1,21 @@
 {
+  "name": "skill-guard",
+  "version": "0.1.1",
+  "description": "Blocks an agent skill if its files changed since you approved it",
+  "license": "MIT",
+  "homepage": "https://github.com/htank898/skill-guard",
+  "repository": "https://github.com/htank898/skill-guard",
+  "author": {
+    "name": "Harrison"
+  },
+  "keywords": [
+    "skills",
+    "agent-skills",
+    "security",
+    "supply-chain",
+    "hooks",
+    "claude-code"
+  ],
   "hooks": {
     "PreToolUse": [
       {

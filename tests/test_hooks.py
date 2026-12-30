@@ -7,7 +7,7 @@ import sys
 
 import pytest
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent.parent / "hooks/skill-guard"
 
 
 class Space:
@@ -34,7 +34,7 @@ class Space:
     def hook(self, kind, cwd=None, **event):
         done = subprocess.run([sys.executable, ROOT / "scripts/guard.py"], capture_output=True, text=True,
                               input=json.dumps({"cwd": str(cwd or self.project), "hook_event_name": kind, **event}),
-                              env={**os.environ, "CLAUDE_PROJECT_DIR": str(self.project), "CLAUDE_PLUGIN_DATA": str(self.data), "CLAUDE_CONFIG_DIR": str(self.home)})
+                              env={**os.environ, "CLAUDE_PROJECT_DIR": str(self.project), "CLAUDE_PLUGIN_ROOT": str(ROOT), "CLAUDE_PLUGIN_DATA": str(self.data), "CLAUDE_CONFIG_DIR": str(self.home)})
         assert done.returncode in (0, 2), done.stderr
         return done
 

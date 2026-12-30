@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "skill-guard",
-      "source": "./",
+      "source": "./hooks/skill-guard",
       "description": "Blocks an agent skill if its files changed since you approved it"
     }
   ]

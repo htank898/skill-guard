@@ -2,7 +2,7 @@
 """Claude Code hook: a skill you approved is blocked once its files are different.
 
   PreToolUse  Skill             blocks a changed skill when Claude uses it
-  UserPromptExpansion           blocks a changed skill when you type it, and answers /skill-guard:approve
+  UserPromptExpansion           blocks a changed skill when you type it, and answers the approve command
   PreToolUse  Write|Edit|Bash   asks a person before the approvals are changed
 
 Both run before the skill is loaded, so before any command inside it. Skills you never approved are left alone."""
@@ -15,7 +15,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import skills  # noqa: E402
 
-APPROVE = "skill-guard:approve"
+# A plugin's commands carry its name in front. A plain hook's do not.
+APPROVE = "skill-guard:approve" if os.environ.get("CLAUDE_PLUGIN_ROOT") else "approve"
 SHOWN = 10
 
 
