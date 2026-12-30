@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Skill|Write|Edit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -d \"$CLAUDE_PROJECT_DIR/.claude/hooks/skill-guard\" ] || exec python3 -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/skill-guard/scripts/guard.py\"",
+            "timeout": 60,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "UserPromptExpansion": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -d \"$CLAUDE_PROJECT_DIR/.claude/hooks/skill-guard\" ] || exec python3 -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/skill-guard/scripts/guard.py\"",
+            "timeout": 60,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

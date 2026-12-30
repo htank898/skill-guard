@@ -12,6 +12,14 @@ skill-guard remembers a hash of every file in the skills you approve. If anythin
 
     claude plugin install skill-guard --marketplace htank898/skill-guard
 
+Or use it as a plain hook, without the plugin:
+
+1. Drag [`hooks/skill-guard`](hooks/skill-guard) into your project's `.claude/hooks`. All its scripts are inside.
+2. Copy [`settings.json`](settings.json) into `.claude`, or add its entries under `"hooks"` to the one you have.
+3. Copy `approve` from `hooks/skill-guard/skills` to `.claude/skills`.
+
+The command is then `/approve` instead of `/skill-guard:approve`. Use one or the other, not both.
+
 It needs Claude Code 2.1.295 or later and Python 3.9 or later, with no packages.
 
 ## Use
